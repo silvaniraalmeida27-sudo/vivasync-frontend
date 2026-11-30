@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VivaSync | Seu espaço de bem-estar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --verde-escuro:#315b43;
+    --verde:#648d70;
+    --verde-claro:#e6eee4;
+    --fundo:#f8f7f1;
+    --branco:#fff;
+    --texto:#39483e;
+    --suave:#7d887f;
+    --borda:#e9e5dc;
+    --creme:#f7f0e5;
+    --bege:#e9ddca;
+    --pessego:#f4e1d7;
+    --dourado:#c5a66b;
+    --sombra:0 8px 28px rgba(55,85,64,.09);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Nunito Sans',Arial,sans-serif;
+}
+
+body {
+    background:var(--fundo);
+    color:var(--texto);
+    min-height:100vh;
+}
+
+button {
+    border:0;
+    cursor:pointer;
+    font-weight:800;
+    transition:.2s;
+}
+
+button:hover { transform:translateY(-2px); }
+button:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+input,textarea,select {
+    width:100%;
+    padding:13px 14px;
+    border:1px solid var(--borda);
+    border-radius:12px;
+    background:#fdfcf9;
+    color:var(--texto);
+    font-size:14px;
+}
+
+input:focus,textarea:focus,select:focus {
+    outline:2px solid #b5cbb5;
+    border-color:var(--verde);
+}
+
+label {
+    display:block;
+    color:var(--texto);
+    font-size:14px;
+    font-weight:800;
+    margin:16px 0 7px;
+}
+
+header.topo {
+    background:var(--verde-escuro);
+    color:white;
+    padding:16px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 4px 16px #00000012;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:white;
+    font-size:25px;
+    font-weight:900;
+}
+
+.marca-circulo {
+    width:48px;
+    height:48px;
+    min-width:48px;
+    border-radius:50%;
+    background:var(--verde-escuro);
+    border:2px solid var(--dourado);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:19px;
+    font-weight:900;
+    box-shadow:0 3px 10px #00000020;
+}
+
+.logo span { color:white; }
+
+.botao-sair {
+    background:var(--creme);
+    color:var(--verde-escuro);
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+.hero {
+    max-width:1180px;
+    margin:30px auto;
+    padding:45px;
+    min-height:370px;
+    border-radius:25px;
+    background:linear-gradient(100deg,#244c35ed,#315b4380),
+    url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1600&q=85') center/cover;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:30px;
+    color:white;
+    overflow:hidden;
+}
+
+.hero-texto { max-width:570px; }
+
+.etiqueta {
+    display:inline-block;
+    background:#ffffff30;
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:13px;
+    margin-bottom:18px;
+    letter-spacing:1px;
+}
+
+.hero h1 {
+    font-size:clamp(30px,5vw,48px);
+    line-height:1.15;
+    margin-bottom:15px;
+    font-weight:900;
+}
+
+.hero p {
+    font-size:16px;
+    line-height:1.7;
+    margin-bottom:24px;
+    color:#f1f5f0;
+}
+
+.hero img {
+    width:100%;
+    height:270px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid #ffffff40;
+}
+
+.botao-principal {
+    background:var(--verde);
+    color:white;
+    padding:13px 24px;
+    border-radius:12px;
+    font-size:14px;
+    box-shadow:0 5px 13px #00000018;
+}
+
+.botao-principal:hover { background:var(--verde-escuro); }
+
+.botao-voltar {
+    background:var(--creme);
+    color:var(--verde-escuro);
+    padding:12px 20px;
+    border-radius:12px;
+}
+
+#conteudoInicial {
+    display:none;
+    max-width:1180px;
+    margin:45px auto;
+    padding:0 25px;
+}
+
+.titulo-secao {
+    color:var(--verde-escuro);
+    font-size:26px;
+    margin-bottom:22px;
+    font-weight:900;
+}
+
+.grade-cards {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+}
+
+.card-inicial {
+    background:white;
+    border:1px solid var(--borda);
+    border-radius:19px;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+    padding-bottom:18px;
+    transition:.25s;
+}
+
+.card-inicial:hover {
+    transform:translateY(-5px);
+    box-shadow:0 13px 32px #37554020;
+}
+
+.card-inicial img {
+    width:100%;
+    height:165px;
+    object-fit:cover;
+    display:block;
+}
+
+.card-inicial h3 {
+    color:var(--verde-escuro);
+    font-size:19px;
+    margin:17px 17px 7px;
+}
+
+.card-inicial p {
+    color:var(--suave);
+    font-size:14px;
+    line-height:1.6;
+    margin:0 17px;
+}
+
+.card-inicial button {
+    margin:15px 17px 0;
+    padding:10px 16px;
+    border-radius:10px;
+    background:var(--verde-claro);
+    color:var(--verde-escuro);
+}
+
+.login-container {
+    display:none;
+    justify-content:center;
+    align-items:center;
+    min-height:70vh;
+    padding:30px 15px;
+}
+
+.login-card {
+    width:100%;
+    max-width:460px;
+    padding:35px;
+    background:white;
+    border:1px solid var(--borda);
+    border-radius:23px;
+    box-shadow:var(--sombra);
+}
+
+.login-card h2 {
+    color:var(--verde-escuro);
+    text-align:center;
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.login-card > p {
+    text-align:center;
+    color:var(--suave);
+    margin-bottom:25px;
+}
+
+.campo-senha { display:flex; gap:8px; }
+.campo-senha input { flex:1; min-width:0; }
+
+.campo-senha button {
+    background:var(--creme);
+    color:var(--verde-escuro);
+    border-radius:10px;
+    padding:0 14px;
+}
+
+.login-card form .botao-principal {
+    width:100%;
+    margin-top:23px;
+}
+
+.login-card .botao-voltar {
+    width:100%;
+    margin-top:12px;
+}
+
+#painel {
+    display:none;
+    max-width:1250px;
+    margin:30px auto 45px;
+    padding:0 22px;
+    grid-template-columns:230px minmax(0,1fr);
+    gap:22px;
+    align-items:start;
+}
+
+.boas-vindas {
+    grid-column:1 / -1;
+    background:linear-gradient(120deg,var(--verde-escuro),#71947a);
+    padding:28px 30px;
+    border-radius:20px;
+    color:white;
+    box-shadow:var(--sombra);
+}
+
+.boas-vindas h1 { font-size:27px; margin-bottom:6px; }
+.boas-vindas p { color:#edf4ed; }
+
+.menu {
+    grid-column:1;
+    grid-row:2 / span 10;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding:14px;
+    background:white;
+    border:1px solid var(--borda);
+    border-radius:18px;
+    box-shadow:var(--sombra);
+    position:sticky;
+    top:90px;
+}
+
+.menu button {
+    text-align:left;
+    padding:13px 14px;
+    border-radius:11px;
+    background:transparent;
+    color:var(--suave);
+    font-size:14px;
+}
+
+.menu button:hover {
+    background:var(--verde-claro);
+    color:var(--verde-escuro);
+}
+
+.menu button.selecionado {
+    background:var(--verde);
+    color:white;
+}
+
+.tela {
+    display:none;
+    grid-column:2;
+    background:white;
+    padding:28px;
+    border:1px solid var(--borda);
+    border-radius:21px;
+    box-shadow:var(--sombra);
+    animation:aparecer .25s ease;
+    min-width:0;
+}
+
+.tela.ativa { display:block; }
+
+@keyframes aparecer {
+    from { opacity:0; transform:translateY(6px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.tela h2 {
+    color:var(--verde-escuro);
+    font-size:24px;
+    margin-bottom:9px;
+}
+
+.tela > p {
+    color:var(--suave);
+    margin-bottom:22px;
+    line-height:1.6;
+}
+
+.imagem-secao img {
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:16px;
+    margin:5px 0 18px;
+}
+
+.formulario-treino {
+    background:#fcfbf8;
+    border:1px solid var(--borda);
+    border-radius:16px;
+    padding:20px;
+    margin:18px 0 24px;
+}
+
+.formulario-treino h3 {
+    color:var(--verde-escuro);
+    margin-bottom:5px;
+}
+
+.linha-campos {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.acoes {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top:15px;
+}
+
+.acoes button {
+    padding:10px 16px;
+    border-radius:10px;
+    background:var(--verde-claro);
+    color:var(--verde-escuro);
+}
+
+.acoes .botao-principal {
+    background:var(--verde);
+    color:white;
+}
+
+.status-api {
+    font-size:13px;
+    color:var(--suave);
+    margin:10px 0;
+}
+
+.lista-vazia {
+    padding:18px;
+    border:1px dashed var(--bege);
+    border-radius:14px;
+    color:var(--suave);
+    margin-top:12px;
+}
+
+.card-treino {
+    background:#fcfbf8;
+    border:1px solid var(--borda);
+    border-radius:16px;
+    padding:20px;
+    margin-top:15px;
+}
+
+.card-treino h3 {
+    color:var(--verde-escuro);
+    font-size:19px;
+    margin-bottom:8px;
+}
+
+.card-treino h4 {
+    color:var(--verde-escuro);
+    margin-top:15px;
+}
+
+.card-treino p {
+    color:var(--suave);
+    line-height:1.6;
+}
+
+.exercicio-item {
+    background:white;
+    border:1px solid var(--borda);
+    border-radius:11px;
+    padding:12px;
+    margin-top:10px;
+}
+
+.exercicio-item strong {
+    color:var(--verde-escuro);
+    display:block;
+    margin-bottom:4px;
+}
+
+.item,.registro-historico {
+    background:var(--verde-claro);
+    border:1px solid var(--borda);
+    border-radius:15px;
+    padding:18px;
+    margin-top:14px;
+}
+
+.registro-historico strong {
+    display:block;
+    color:var(--verde-escuro);
+    margin-bottom:7px;
+}
+
+.registro-historico p {
+    color:var(--suave);
+    line-height:1.6;
+}
+
+.perfil-imagem {
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    background:var(--pessego);
+    color:var(--verde-escuro);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+footer {
+    text-align:center;
+    padding:28px 15px;
+    color:#89968c;
+    font-size:13px;
+    border-top:1px solid var(--borda);
+    margin-top:30px;
+}
+
+@media(max-width:950px) {
+    .grade-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #painel { grid-template-columns:190px minmax(0,1fr); }
+}
+
+@media(max-width:700px) {
+    header.topo { padding:14px 5%; }
+    .logo { font-size:21px; }
+    .marca-circulo {
+        width:43px;
+        height:43px;
+        min-width:43px;
+        font-size:17px;
+    }
+    .hero {
+        margin:18px 15px;
+        padding:28px 23px;
+        grid-template-columns:1fr;
+        min-height:auto;
+    }
+    .hero img { height:190px; }
+    #conteudoInicial { padding:0 15px; }
+    .grade-cards {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:13px;
+    }
+    .card-inicial img { height:125px; }
+    #painel {
+        display:none;
+        grid-template-columns:1fr;
+        padding:0 14px;
+        margin-top:20px;
+    }
+    .boas-vindas { grid-column:1; }
+    .menu {
+        position:static;
+        grid-column:1;
+        grid-row:auto;
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .menu button {
+        text-align:center;
+        padding:12px 6px;
+        font-size:13px;
+    }
+    .tela {
+        grid-column:1;
+        padding:21px 17px;
+    }
+    .linha-campos { grid-template-columns:1fr; }
+    .login-card { padding:25px 20px; }
+}
+
+@media(max-width:390px) {
+    .grade-cards { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="logo">
+        <div class="marca-circulo">VS</div>
+        <span>VivaSync</span>
+    </div>
+
+    <button id="botaoSair" class="botao-sair"
+        onclick="sair()" style="display:none;">
+        Sair
+    </button>
+</header>
+
+<main>
+
+<section id="inicio">
+    <div class="hero">
+        <div class="hero-texto">
+            <span class="etiqueta">SAÚDE E BEM-ESTAR</span>
+            <h1>Cuide de você.<br>Viva em equilíbrio.</h1>
+            <p>
+                Organize seus treinos, acompanhe seus hábitos
+                e cuide do seu bem-estar com o VivaSync.
+            </p>
+            <button class="botao-principal" onclick="mostrarLogin()">
+                Começar agora
+            </button>
+        </div>
+
+        <img
+            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+            alt="Pessoa praticando atividade física">
+    </div>
+
+    <div id="conteudoInicial">
+        <h2 class="titulo-secao">Seu bem-estar em primeiro lugar</h2>
+
+        <div class="grade-cards">
+            <article class="card-inicial">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80" alt="Treino">
+                <h3>Treinos</h3>
+                <p>Organize suas atividades físicas.</p>
+            </article>
+
+            <article class="card-inicial">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Alimentação">
+                <h3>Alimentação</h3>
+                <p>Acompanhe seus hábitos alimentares.</p>
+            </article>
+
+            <article class="card-inicial">
+                <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" alt="Meditação">
+                <h3>Emoções</h3>
+                <p>Registre como você está se sentindo.</p>
+            </article>
+
+            <article class="card-inicial">
+                <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80" alt="Bem-estar">
+                <h3>Meu progresso</h3>
+                <p>Acompanhe seus registros.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="login" class="login-container">
+    <div class="login-card">
+        <h2>Entrar no VivaSync</h2>
+        <p>Acesse sua conta para continuar.</p>
+
+        <form onsubmit="entrar(event)">
+            <label for="email">E-mail</label>
+            <input type="email" id="email"
+                placeholder="Digite seu e-mail" required>
+
+            <label for="senha">Senha</label>
+            <div class="campo-senha">
+                <input type="password" id="senha"
+                    placeholder="Digite sua senha" required>
+                <button type="button" onclick="alternarSenha()">
+                    Mostrar
+                </button>
+            </div>
+
+            <button type="submit" id="botaoEntrar"
+                class="botao-principal">
+                Entrar
+            </button>
+        </form>
+
+        <button class="botao-voltar" onclick="voltarInicio()">
+            Voltar ao início
+        </button>
+    </div>
+</section>
+
+<section id="painel">
+
+    <div class="boas-vindas">
+        <h1>Olá! Bem-vindo ao VivaSync.</h1>
+        <p>Seu espaço para acompanhar saúde e bem-estar.</p>
+    </div>
+
+    <nav class="menu">
+        <button onclick="abrirTela('inicioPainel',this)">Início</button>
+        <button onclick="abrirTela('treinos',this)">Treinos</button>
+        <button onclick="abrirTela('exercicios',this)">Exercícios</button>
+        <button onclick="abrirTela('alimentacao',this)">Alimentação</button>
+        <button onclick="abrirTela('emocoes',this)">Emoções</button>
+        <button onclick="abrirTela('historico',this)">Histórico</button>
+        <button onclick="abrirTela('perfil',this)">Perfil</button>
+    </nav>
+
+    <section id="inicioPainel" class="tela ativa">
+        <h2>Seu painel</h2>
+        <p>Escolha uma das opções do menu para organizar suas informações.</p>
+
+        <div class="grade-cards">
+            <article class="card-inicial">
+                <h3>Treinos</h3>
+                <p>Cadastre e acompanhe seus treinos.</p>
+                <button onclick="abrirTela('treinos',document.querySelectorAll('.menu button')[1])">Acessar</button>
+            </article>
+
+            <article class="card-inicial">
+                <h3>Alimentação</h3>
+                <p>Cadastre e acompanhe suas refeições.</p>
+                <button onclick="abrirTela('alimentacao',document.querySelectorAll('.menu button')[3])">Acessar</button>
+            </article>
+
+            <article class="card-inicial">
+                <h3>Emoções</h3>
+                <p>Registre como está se sentindo.</p>
+                <button onclick="abrirTela('emocoes',document.querySelectorAll('.menu button')[4])">Acessar</button>
+            </article>
+        </div>
+    </section>
+
+    <section id="treinos" class="tela">
+        <h2>Gerenciamento de treinos</h2>
+        <p>Cadastre, consulte, edite e exclua seus treinos.</p>
+
+        <div class="imagem-secao">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80" alt="Pessoa treinando">
+        </div>
+
+        <div class="formulario-treino">
+            <h3 id="tituloFormularioTreino">Cadastrar treino</h3>
+            <input type="hidden" id="treinoId">
+
+            <label for="nomeTreino">Nome do treino</label>
+            <input type="text" id="nomeTreino" placeholder="Ex.: Treino de pernas">
+
+            <label for="descricaoTreino">Descrição do treino</label>
+            <textarea id="descricaoTreino" placeholder="Descreva seu treino"></textarea>
+
+            <h3>Exercício</h3>
+
+            <label for="nomeExercicio">Nome do exercício</label>
+            <input type="text" id="nomeExercicio" placeholder="Ex.: Agachamento">
+
+            <label for="descricaoExercicio">Descrição do exercício</label>
+            <textarea id="descricaoExercicio" placeholder="Detalhes do exercício"></textarea>
+
+            <div class="linha-campos">
+                <div>
+                    <label for="seriesExercicio">Séries</label>
+                    <input type="number" id="seriesExercicio" min="1" placeholder="Ex.: 3">
+                </div>
+                <div>
+                    <label for="repeticoesExercicio">Repetições</label>
+                    <input type="number" id="repeticoesExercicio" min="1" placeholder="Ex.: 12">
+                </div>
+            </div>
+
+            <div class="acoes">
+                <button id="botaoSalvarTreino" class="botao-principal" onclick="salvarTreino()">Salvar treino</button>
+                <button id="botaoCancelarEdicao" class="botao-voltar" onclick="limparFormularioTreino()" style="display:none;">Cancelar edição</button>
+            </div>
+        </div>
+
+        <div class="lista-treinos">
+            <div class="acoes">
+                <h3>Treinos cadastrados</h3>
+                <button onclick="carregarTreinos()">Atualizar lista</button>
+            </div>
+            <p id="statusTreinos" class="status-api"></p>
+            <div id="listaTreinos">
+                <p class="lista-vazia">Os treinos cadastrados aparecerão aqui.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="exercicios" class="tela">
+        <h2>Exercícios</h2>
+        <p>Os exercícios cadastrados serão apresentados junto aos seus respectivos treinos.</p>
+        <button class="botao-principal" onclick="abrirTela('treinos',document.querySelectorAll('.menu button')[1])">
+            Acessar meus treinos
+        </button>
+    </section>
+
+    <section id="alimentacao" class="tela">
+        <h2>Minha alimentação</h2>
+        <p>Cadastre, consulte, edite e acompanhe suas refeições.</p>
+
+        <div class="imagem-secao">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80" alt="Refeição saudável">
+        </div>
+
+        <div class="formulario-treino">
+            <h3 id="tituloFormularioAlimentacao">Cadastrar refeição</h3>
+            <input type="hidden" id="alimentacaoId">
+
+            <label for="nomeAlimentacao">Nome da refeição</label>
+            <input type="text" id="nomeAlimentacao" placeholder="Ex.: Café da manhã" required>
+
+            <label for="descricaoAlimentacao">Descrição</label>
+            <textarea id="descricaoAlimentacao" rows="4" placeholder="Descreva os alimentos da refeição"></textarea>
+
+            <div class="acoes">
+                <button type="button" id="botaoSalvarAlimentacao" class="botao-principal" onclick="salvarAlimentacao()">Salvar refeição</button>
+                <button type="button" id="botaoCancelarEdicaoAlimentacao" class="botao-voltar" onclick="limparFormularioAlimentacao()" style="display:none;">Cancelar edição</button>
+            </div>
+        </div>
+
+        <div class="lista-alimentacoes">
+            <div class="acoes">
+                <h3>Minhas refeições</h3>
+                <button type="button" onclick="carregarAlimentacoes()">Atualizar lista</button>
+            </div>
+            <p id="statusAlimentacao" class="status-api"></p>
+            <div id="listaAlimentacoes">
+                <p class="lista-vazia">Suas refeições cadastradas aparecerão aqui.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="emocoes" class="tela">
+        <h2>Registro de emoções</h2>
+        <p>Registre como você está se sentindo.</p>
+
+        <label for="emocao">Como você está se sentindo?</label>
+        <select id="emocao">
+            <option value="">Selecione</option>
+            <option value="Feliz">Feliz</option>
+            <option value="Tranquilo(a)">Tranquilo(a)</option>
+            <option value="Ansioso(a)">Ansioso(a)</option>
+            <option value="Triste">Triste</option>
+            <option value="Cansado(a)">Cansado(a)</option>
+            <option value="Estressado(a)">Estressado(a)</option>
+        </select>
+
+        <label for="observacaoEmocao">Observação</label>
+        <textarea id="observacaoEmocao" placeholder="Escreva algo sobre como está se sentindo"></textarea>
+
+        <div class="acoes">
+            <button id="botaoRegistrarEmocao" class="botao-principal" onclick="registrarEmocao()">
+                Registrar emoção
+            </button>
+        </div>
+
+        <p id="statusRegistroEmocao" class="status-api"></p>
+    </section>
+
+    <section id="historico" class="tela">
+        <h2>Histórico</h2>
+        <p>Consulte suas emoções registradas anteriormente.</p>
+
+        <div class="acoes">
+            <button type="button" onclick="carregarEmocoes()">Atualizar histórico</button>
+        </div>
+
+        <p id="statusEmocoes" class="status-api"></p>
+
+        <div id="listaHistorico">
+            <p class="lista-vazia">Nenhuma emoção registrada ainda.</p>
+        </div>
+    </section>
+
+    <!-- PERFIL COM EDIÇÃO DE NOME E E-MAIL -->
+
+    <section id="perfil" class="tela">
+        <h2>Meu perfil</h2>
+        <div class="perfil-imagem">VS</div>
+
+        <p>Confira e atualize os dados da sua conta.</p>
+
+        <label for="nomePerfil">Nome</label>
+        <input type="text" id="nomePerfil" placeholder="Digite seu nome" required>
+
+        <label for="emailPerfil">E-mail</label>
+        <input type="email" id="emailPerfil" placeholder="Digite seu e-mail" required>
+
+        <div class="acoes">
+            <button type="button" id="botaoSalvarPerfil"
+                class="botao-principal" onclick="salvarPerfil()">
+                Salvar alterações
+            </button>
+
+            <button type="button" id="botaoCancelarPerfil"
+                class="botao-voltar" onclick="cancelarEdicaoPerfil()">
+                Cancelar
+            </button>
+        </div>
+
+        <p id="statusPerfil" class="status-api"></p>
+    </section>
+
+</section>
+</main>
+
+<footer>
+    <p>VivaSync — Saúde, equilíbrio e bem-estar.</p>
+</footer>
+
+<script>
+const API_URL = "http://localhost:8080";
+let usuarioLogado = null;
+
+function alternarSenha() {
+    const campo = document.getElementById("senha");
+    campo.type = campo.type === "password" ? "text" : "password";
+}
+
+function mostrarLogin() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("login").style.display = "flex";
+}
+
+function voltarInicio() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("inicio").style.display = "block";
+}
+
+async function entrar(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+    const botao = document.getElementById("botaoEntrar");
+
+    botao.disabled = true;
+    botao.textContent = "Entrando...";
+
+    try {
+        const resposta = await fetch(API_URL + "/api/usuarios/login", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({email:email,senha:senha})
+        });
+
+        if (resposta.status === 401) {
+            alert("E-mail ou senha incorretos.");
+            return;
+        }
+
+        if (!resposta.ok) {
+            alert("Não foi possível realizar o login. Código: " + resposta.status);
+            return;
+        }
+
+        const usuario = await resposta.json();
+        usuarioLogado = usuario;
+
+        document.querySelector("#painel h1").textContent =
+            "Olá, " + (usuario.nome || "usuário") + "! Bem-vindo ao VivaSync.";
+
+        document.getElementById("nomePerfil").value = usuario.nome || "";
+        document.getElementById("emailPerfil").value = usuario.email || "";
+        document.getElementById("statusPerfil").textContent = "";
+
+        document.getElementById("inicio").style.display = "none";
+        document.getElementById("login").style.display = "none";
+        document.getElementById("painel").style.display = "grid";
+        document.getElementById("botaoSair").style.display = "inline-block";
+
+        abrirTela("inicioPainel",document.querySelector(".menu button"));
+
+    } catch (erro) {
+        console.error("Erro no login:",erro);
+        alert("Não foi possível conectar ao Back-End. Verifique se ele está em execução.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Entrar";
+    }
+}
+
+/* EDIÇÃO DO PERFIL */
+
+async function salvarPerfil() {
+    if (!usuarioLogado || !usuarioLogado.id) {
+        alert("Faça login novamente para atualizar seu perfil.");
+        return;
+    }
+
+    const nome = document.getElementById("nomePerfil").value.trim();
+    const email = document.getElementById("emailPerfil").value.trim();
+    const status = document.getElementById("statusPerfil");
+    const botao = document.getElementById("botaoSalvarPerfil");
+
+    if (!nome) {
+        status.textContent = "Informe seu nome.";
+        document.getElementById("nomePerfil").focus();
+        return;
+    }
+
+    if (!email) {
+        status.textContent = "Informe seu e-mail.";
+        document.getElementById("emailPerfil").focus();
+        return;
+    }
+
+    if (!document.getElementById("emailPerfil").checkValidity()) {
+        status.textContent = "Informe um endereço de e-mail válido.";
+        document.getElementById("emailPerfil").focus();
+        return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Salvando...";
+    status.textContent = "Atualizando seus dados...";
+
+    try {
+        const resposta = await fetch(
+            API_URL + "/api/usuarios/" + usuarioLogado.id,
+            {
+                method:"PUT",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({
+                    nome:nome,
+                    email:email
+                })
+            }
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível atualizar o perfil. Código: " + resposta.status);
+        }
+
+        const dadosAtualizados = await resposta.json();
+
+        usuarioLogado.nome = dadosAtualizados.nome || nome;
+        usuarioLogado.email = dadosAtualizados.email || email;
+
+        document.getElementById("nomePerfil").value = usuarioLogado.nome;
+        document.getElementById("emailPerfil").value = usuarioLogado.email;
+
+        document.querySelector("#painel .boas-vindas h1").textContent =
+            "Olá, " + usuarioLogado.nome + "! Bem-vindo ao VivaSync.";
+
+        status.textContent = "Perfil atualizado com sucesso!";
+
+    } catch (erro) {
+        console.error("Erro ao atualizar perfil:",erro);
+        status.textContent = erro.message;
+        alert("Não foi possível atualizar seu perfil. Verifique o Back-End.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Salvar alterações";
+    }
+}
+
+function cancelarEdicaoPerfil() {
+    if (!usuarioLogado) return;
+
+    document.getElementById("nomePerfil").value = usuarioLogado.nome || "";
+    document.getElementById("emailPerfil").value = usuarioLogado.email || "";
+    document.getElementById("statusPerfil").textContent =
+        "Alterações não salvas foram canceladas.";
+}
+
+function sair() {
+    usuarioLogado = null;
+
+    document.getElementById("painel").style.display = "none";
+    document.getElementById("botaoSair").style.display = "none";
+    document.getElementById("login").style.display = "none";
+
+    document.getElementById("email").value = "";
+    document.getElementById("senha").value = "";
+
+    limparFormularioTreino();
+    limparFormularioAlimentacao();
+
+    document.getElementById("emocao").value = "";
+    document.getElementById("observacaoEmocao").value = "";
+    document.getElementById("listaHistorico").innerHTML =
+        '<p class="lista-vazia">Faça login para consultar seu histórico.</p>';
+
+    document.getElementById("statusPerfil").textContent = "";
+
+    voltarInicio();
+}
+
+function abrirTela(nome,botao) {
+    document.querySelectorAll(".tela").forEach(function(tela) {
+        tela.classList.remove("ativa");
+    });
+
+    document.querySelectorAll(".menu button").forEach(function(item) {
+        item.classList.remove("selecionado");
+    });
+
+    document.getElementById(nome).classList.add("ativa");
+
+    if (botao) {
+        botao.classList.add("selecionado");
+    }
+
+    if (nome === "treinos") {
+        carregarTreinos();
+    }
+
+    if (nome === "alimentacao") {
+        carregarAlimentacoes();
+    }
+
+    if (nome === "historico") {
+        carregarEmocoes();
+    }
+
+    if (nome === "perfil") {
+        cancelarEdicaoPerfil();
+    }
+}
+
+/* GERENCIAMENTO DE TREINOS */
+
+async function carregarTreinos() {
+    const lista = document.getElementById("listaTreinos");
+    const status = document.getElementById("statusTreinos");
+
+    lista.innerHTML = "<p>Carregando treinos...</p>";
+    status.textContent = "";
+
+    try {
+        const resposta = await fetch(API_URL + "/api/treinos");
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar treinos: " + resposta.status);
+        }
+
+        const treinos = await resposta.json();
+        lista.innerHTML = "";
+
+        if (!Array.isArray(treinos) || treinos.length === 0) {
+            lista.innerHTML = '<p class="lista-vazia">Nenhum treino cadastrado ainda.</p>';
+            status.textContent = "Consulta realizada com sucesso.";
+            return;
+        }
+
+        treinos.forEach(function(treino) {
+            const card = document.createElement("div");
+            card.className = "card-treino";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = treino.nome || "Treino sem nome";
+            card.appendChild(titulo);
+
+            const descricao = document.createElement("p");
+            descricao.textContent = treino.descricao || "Sem descrição.";
+            card.appendChild(descricao);
+
+            const subtitulo = document.createElement("h4");
+            subtitulo.textContent = "Exercícios";
+            card.appendChild(subtitulo);
+
+            if (treino.exercicios && treino.exercicios.length > 0) {
+                treino.exercicios.forEach(function(exercicio) {
+                    const item = document.createElement("div");
+                    item.className = "exercicio-item";
+
+                    const nome = document.createElement("strong");
+                    nome.textContent = exercicio.nome || "Exercício";
+                    item.appendChild(nome);
+
+                    const detalhe = document.createElement("p");
+                    detalhe.textContent =
+                        (exercicio.descricao || "Sem descrição") +
+                        " | Séries: " + (exercicio.series ?? "-") +
+                        " | Repetições: " + (exercicio.repeticoes ?? "-");
+
+                    item.appendChild(detalhe);
+                    card.appendChild(item);
+                });
+            } else {
+                const semExercicio = document.createElement("p");
+                semExercicio.textContent = "Nenhum exercício cadastrado.";
+                card.appendChild(semExercicio);
+            }
+
+            const botoes = document.createElement("div");
+            botoes.className = "acoes";
+
+            const botaoEditar = document.createElement("button");
+            botaoEditar.textContent = "Editar";
+            botaoEditar.onclick = function() {
+                preencherFormularioTreino(treino);
+            };
+
+            const botaoExcluir = document.createElement("button");
+            botaoExcluir.textContent = "Excluir";
+            botaoExcluir.onclick = function() {
+                excluirTreino(treino.id);
+            };
+
+            botoes.appendChild(botaoEditar);
+            botoes.appendChild(botaoExcluir);
+            card.appendChild(botoes);
+            lista.appendChild(card);
+        });
+
+        status.textContent = "Treinos carregados com sucesso.";
+
+    } catch (erro) {
+        console.error("Erro ao carregar treinos:",erro);
+        lista.innerHTML = '<p class="lista-vazia">Não foi possível carregar os treinos.</p>';
+        status.textContent = "Verifique se o Back-End está em execução.";
+    }
+}
+
+async function salvarTreino() {
+    const id = document.getElementById("treinoId").value;
+    const nome = document.getElementById("nomeTreino").value.trim();
+    const descricao = document.getElementById("descricaoTreino").value.trim();
+    const nomeExercicio = document.getElementById("nomeExercicio").value.trim();
+    const descricaoExercicio = document.getElementById("descricaoExercicio").value.trim();
+    const seriesValor = document.getElementById("seriesExercicio").value;
+    const repeticoesValor = document.getElementById("repeticoesExercicio").value;
+
+    if (!nome) {
+        alert("Informe o nome do treino.");
+        return;
+    }
+
+    if (seriesValor && Number(seriesValor) < 1) {
+        alert("Informe uma quantidade válida de séries.");
+        return;
+    }
+
+    if (repeticoesValor && Number(repeticoesValor) < 1) {
+        alert("Informe uma quantidade válida de repetições.");
+        return;
+    }
+
+    const exercicios = [];
+
+    if (nomeExercicio) {
+        exercicios.push({
+            nome:nomeExercicio,
+            descricao:descricaoExercicio,
+            series:seriesValor ? Number(seriesValor) : null,
+            repeticoes:repeticoesValor ? Number(repeticoesValor) : null
+        });
+    }
+
+    const treino = {
+        nome:nome,
+        descricao:descricao,
+        exercicios:exercicios
+    };
+
+    const botao = document.getElementById("botaoSalvarTreino");
+    botao.disabled = true;
+    botao.textContent = "Salvando...";
+
+    try {
+        const url = id ? API_URL + "/api/treinos/" + id : API_URL + "/api/treinos";
+
+        const resposta = await fetch(url,{
+            method:id ? "PUT" : "POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(treino)
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao salvar treino: " + resposta.status);
+        }
+
+        alert(id ? "Treino atualizado com sucesso!" : "Treino cadastrado com sucesso!");
+        limparFormularioTreino();
+        await carregarTreinos();
+
+    } catch (erro) {
+        console.error("Erro ao salvar treino:",erro);
+        alert("Não foi possível salvar o treino. Verifique o Back-End.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Salvar treino";
+    }
+}
+
+function preencherFormularioTreino(treino) {
+    document.getElementById("treinoId").value = treino.id;
+    document.getElementById("nomeTreino").value = treino.nome || "";
+    document.getElementById("descricaoTreino").value = treino.descricao || "";
+
+    const exercicio = treino.exercicios && treino.exercicios.length > 0
+        ? treino.exercicios[0] : {};
+
+    document.getElementById("nomeExercicio").value = exercicio.nome || "";
+    document.getElementById("descricaoExercicio").value = exercicio.descricao || "";
+    document.getElementById("seriesExercicio").value = exercicio.series || "";
+    document.getElementById("repeticoesExercicio").value = exercicio.repeticoes || "";
+
+    document.getElementById("tituloFormularioTreino").textContent = "Editar treino";
+    document.getElementById("botaoSalvarTreino").textContent = "Salvar alterações";
+    document.getElementById("botaoCancelarEdicao").style.display = "inline-block";
+
+    document.getElementById("nomeTreino").focus();
+    document.getElementById("tituloFormularioTreino").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+function limparFormularioTreino() {
+    document.getElementById("treinoId").value = "";
+    document.getElementById("nomeTreino").value = "";
+    document.getElementById("descricaoTreino").value = "";
+    document.getElementById("nomeExercicio").value = "";
+    document.getElementById("descricaoExercicio").value = "";
+    document.getElementById("seriesExercicio").value = "";
+    document.getElementById("repeticoesExercicio").value = "";
+
+    document.getElementById("tituloFormularioTreino").textContent = "Cadastrar treino";
+    document.getElementById("botaoSalvarTreino").textContent = "Salvar treino";
+    document.getElementById("botaoCancelarEdicao").style.display = "none";
+}
+
+async function excluirTreino(id) {
+    const confirmar = confirm("Tem certeza de que deseja excluir este treino?");
+    if (!confirmar) return;
+
+    try {
+        const resposta = await fetch(API_URL + "/api/treinos/" + id,{
+            method:"DELETE"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir treino: " + resposta.status);
+        }
+
+        alert("Treino excluído com sucesso!");
+        await carregarTreinos();
+
+    } catch (erro) {
+        console.error("Erro ao excluir treino:",erro);
+        alert("Não foi possível excluir o treino.");
+    }
+}
+
+/* GERENCIAMENTO DE ALIMENTAÇÃO */
+
+async function carregarAlimentacoes() {
+    const lista = document.getElementById("listaAlimentacoes");
+    const status = document.getElementById("statusAlimentacao");
+
+    if (!usuarioLogado || !usuarioLogado.id) {
+        status.textContent = "Faça login para visualizar suas refeições.";
+        return;
+    }
+
+    lista.innerHTML = '<p class="lista-vazia">Carregando refeições...</p>';
+    status.textContent = "";
+
+    try {
+        const resposta = await fetch(
+            API_URL + "/api/alimentacoes/usuario/" + usuarioLogado.id
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar refeições: " + resposta.status);
+        }
+
+        const alimentacoes = await resposta.json();
+        lista.innerHTML = "";
+
+        if (!Array.isArray(alimentacoes) || alimentacoes.length === 0) {
+            lista.innerHTML = '<p class="lista-vazia">Nenhuma refeição cadastrada ainda.</p>';
+            status.textContent = "Consulta realizada com sucesso.";
+            return;
+        }
+
+        alimentacoes.forEach(function(alimentacao) {
+            const card = document.createElement("div");
+            card.className = "card-treino";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = alimentacao.nome || "Refeição sem nome";
+            card.appendChild(titulo);
+
+            const descricao = document.createElement("p");
+            descricao.textContent = alimentacao.descricao || "Sem descrição.";
+            card.appendChild(descricao);
+
+            if (alimentacao.dataRegistro) {
+                const data = document.createElement("p");
+                data.textContent = "Data do registro: " + alimentacao.dataRegistro;
+                card.appendChild(data);
+            }
+
+            const botoes = document.createElement("div");
+            botoes.className = "acoes";
+
+            const botaoEditar = document.createElement("button");
+            botaoEditar.textContent = "Editar";
+            botaoEditar.onclick = function() {
+                preencherFormularioAlimentacao(alimentacao);
+            };
+
+            const botaoExcluir = document.createElement("button");
+            botaoExcluir.textContent = "Excluir";
+            botaoExcluir.onclick = function() {
+                excluirAlimentacao(alimentacao.id);
+            };
+
+            botoes.appendChild(botaoEditar);
+            botoes.appendChild(botaoExcluir);
+            card.appendChild(botoes);
+            lista.appendChild(card);
+        });
+
+        status.textContent = "Refeições carregadas com sucesso.";
+
+    } catch (erro) {
+        console.error("Erro ao carregar refeições:", erro);
+        lista.innerHTML = '<p class="lista-vazia">Não foi possível carregar as refeições.</p>';
+        status.textContent = "Verifique se o Back-End está em execução.";
+    }
+}
+
+async function salvarAlimentacao() {
+    const id = document.getElementById("alimentacaoId").value;
+    const nome = document.getElementById("nomeAlimentacao").value.trim();
+    const descricao = document.getElementById("descricaoAlimentacao").value.trim();
+    const status = document.getElementById("statusAlimentacao");
+    const botao = document.getElementById("botaoSalvarAlimentacao");
+
+    if (!nome) {
+        alert("Informe o nome da refeição.");
+        document.getElementById("nomeAlimentacao").focus();
+        return;
+    }
+
+    if (!usuarioLogado || !usuarioLogado.id) {
+        alert("Faça login novamente para cadastrar uma refeição.");
+        return;
+    }
+
+    const dados = {nome:nome,descricao:descricao};
+
+    const url = id
+        ? API_URL + "/api/alimentacoes/" + id
+        : API_URL + "/api/alimentacoes?usuarioId=" + usuarioLogado.id;
+
+    const metodo = id ? "PUT" : "POST";
+
+    botao.disabled = true;
+    botao.textContent = id ? "Atualizando..." : "Salvando...";
+
+    try {
+        const resposta = await fetch(url, {
+            method:metodo,
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(dados)
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao salvar refeição: " + resposta.status);
+        }
+
+        status.textContent = id
+            ? "Refeição atualizada com sucesso!"
+            : "Refeição cadastrada com sucesso!";
+
+        limparFormularioAlimentacao();
+        await carregarAlimentacoes();
+
+    } catch (erro) {
+        console.error("Erro ao salvar refeição:", erro);
+        status.textContent = erro.message;
+        alert("Não foi possível salvar a refeição. Verifique o Back-End.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Salvar refeição";
+    }
+}
+
+function preencherFormularioAlimentacao(alimentacao) {
+    document.getElementById("alimentacaoId").value = alimentacao.id;
+    document.getElementById("nomeAlimentacao").value = alimentacao.nome || "";
+    document.getElementById("descricaoAlimentacao").value = alimentacao.descricao || "";
+
+    document.getElementById("tituloFormularioAlimentacao").textContent = "Editar refeição";
+    document.getElementById("botaoSalvarAlimentacao").textContent = "Atualizar refeição";
+    document.getElementById("botaoCancelarEdicaoAlimentacao").style.display = "inline-block";
+
+    document.getElementById("nomeAlimentacao").focus();
+    document.getElementById("tituloFormularioAlimentacao").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+function limparFormularioAlimentacao() {
+    document.getElementById("alimentacaoId").value = "";
+    document.getElementById("nomeAlimentacao").value = "";
+    document.getElementById("descricaoAlimentacao").value = "";
+
+    document.getElementById("tituloFormularioAlimentacao").textContent = "Cadastrar refeição";
+    document.getElementById("botaoSalvarAlimentacao").textContent = "Salvar refeição";
+    document.getElementById("botaoCancelarEdicaoAlimentacao").style.display = "none";
+}
+
+async function excluirAlimentacao(id) {
+    const confirmar = confirm("Tem certeza de que deseja excluir esta refeição?");
+    if (!confirmar) return;
+
+    const status = document.getElementById("statusAlimentacao");
+
+    try {
+        const resposta = await fetch(
+            API_URL + "/api/alimentacoes/" + id,
+            {method:"DELETE"}
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir refeição: " + resposta.status);
+        }
+
+        status.textContent = "Refeição excluída com sucesso!";
+        await carregarAlimentacoes();
+
+    } catch (erro) {
+        console.error("Erro ao excluir refeição:", erro);
+        status.textContent = erro.message;
+        alert("Não foi possível excluir a refeição.");
+    }
+}
+
+/* REGISTRO DE EMOÇÕES INTEGRADO AO BACK-END */
+
+async function registrarEmocao() {
+    const emocao = document.getElementById("emocao").value;
+    const observacao = document.getElementById("observacaoEmocao").value.trim();
+    const botao = document.getElementById("botaoRegistrarEmocao");
+    const status = document.getElementById("statusRegistroEmocao");
+
+    if (!emocao) {
+        alert("Selecione uma emoção.");
+        return;
+    }
+
+    if (!usuarioLogado || !usuarioLogado.id) {
+        alert("Faça login novamente para registrar sua emoção.");
+        return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Salvando...";
+    status.textContent = "Enviando registro ao Back-End...";
+
+    try {
+        const resposta = await fetch(
+            API_URL + "/api/emocoes?usuarioId=" + usuarioLogado.id,
+            {
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({
+                    nome:emocao,
+                    descricao:observacao
+                })
+            }
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao salvar emoção: " + resposta.status);
+        }
+
+        document.getElementById("emocao").value = "";
+        document.getElementById("observacaoEmocao").value = "";
+
+        status.textContent = "Emoção registrada com sucesso!";
+        alert("Emoção registrada com sucesso!");
+
+        await carregarEmocoes();
+
+    } catch (erro) {
+        console.error("Erro ao registrar emoção:",erro);
+        status.textContent = "Não foi possível salvar a emoção.";
+        alert("Não foi possível salvar sua emoção. Verifique se o Back-End está em execução.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Registrar emoção";
+    }
+}
+
+/* CONSULTA DO HISTÓRICO DE EMOÇÕES NO BACK-END */
+
+async function carregarEmocoes() {
+    const lista = document.getElementById("listaHistorico");
+    const status = document.getElementById("statusEmocoes");
+
+    if (!usuarioLogado || !usuarioLogado.id) {
+        lista.innerHTML = '<p class="lista-vazia">Faça login para consultar seu histórico.</p>';
+        status.textContent = "Usuário não conectado.";
+        return;
+    }
+
+    lista.innerHTML = '<p class="lista-vazia">Carregando histórico...</p>';
+    status.textContent = "";
+
+    try {
+        const resposta = await fetch(
+            API_URL + "/api/emocoes/usuario/" + usuarioLogado.id
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar emoções: " + resposta.status);
+        }
+
+        const emocoes = await resposta.json();
+        lista.innerHTML = "";
+
+        if (!Array.isArray(emocoes) || emocoes.length === 0) {
+            lista.innerHTML = '<p class="lista-vazia">Nenhuma emoção registrada ainda.</p>';
+            status.textContent = "Consulta realizada com sucesso.";
+            return;
+        }
+
+        emocoes.slice().reverse().forEach(function(registro) {
+            const card = document.createElement("div");
+            card.className = "registro-historico";
+
+            const titulo = document.createElement("strong");
+
+            const data = registro.dataRegistro
+                ? new Date(registro.dataRegistro).toLocaleString("pt-BR")
+                : "Data não informada";
+
+            titulo.textContent = (registro.nome || "Emoção") + " — " + data;
+
+            const texto = document.createElement("p");
+            texto.textContent = registro.descricao || "Sem observação.";
+
+            card.appendChild(titulo);
+            card.appendChild(texto);
+            lista.appendChild(card);
+        });
+
+        status.textContent = "Histórico carregado com sucesso.";
+
+    } catch (erro) {
+        console.error("Erro ao carregar emoções:",erro);
+        lista.innerHTML = '<p class="lista-vazia">Não foi possível carregar o histórico.</p>';
+        status.textContent = "Verifique se o Back-End está em execução.";
+    }
+}
+</script>
+
+</body>
+</html>
